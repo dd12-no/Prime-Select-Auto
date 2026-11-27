@@ -80,7 +80,7 @@ let escolhido = "";
 
 function abrirCatalogo(nome) {
   const botao = [...document.querySelectorAll(".foto")].find((b) => b.dataset.carro === nome);
-  if (!botao) return;
+  if (!botao || botao.closest(".carro").classList.contains("fora-estoque")) return;
   const dados = CARROS[nome];
   escolhido = nome;
   $("cat-foto").src = botao.querySelector("img").getAttribute("src");
@@ -115,13 +115,44 @@ function atualizarConta() {
   const cliente = Conta.atual();
   $("link-conta").textContent = cliente ? "Sair (" + cliente.nome.split(" ")[0] + ")" : "Entrar";
 }
-$("link-conta").addEventListener("click", (e) => {
+$("link-conta").addEventListener("click", async (e) => {
   if (!Conta.atual()) return;
   e.preventDefault();
-  Conta.sair();
+  const saindo = Conta.sair();
   atualizarConta();
+  await saindo;
 });
 atualizarConta();
+const revisar = () => Conta.validar().then(atualizarConta);
+revisar();
+setInterval(revisar, 5 * 60 * 1000);
 
-const pedido = new URLSearchParams(location.search).get("carro");
-if (pedido) abrirCatalogo(pedido);
+// 11. Estoque e preços vindos do Supabase
+async function carregarEstoque() {
+  try {
+    const linhas = await api("/rest/v1/carros_estoque?select=marca,modelo,preco&vendido=eq.false&order=preco.asc");
+    const disponiveis = new Map();
+    linhas.forEach((c) => {
+      const nome = c.marca + " " + c.modelo;
+      if (!disponiveis.has(nome)) disponiveis.set(nome, Number(c.preco)); // menor preço do modelo
+    });
+    document.querySelectorAll(".carro").forEach((cartao) => {
+      const nome = cartao.querySelector(".foto").dataset.carro;
+      cartao.classList.toggle("fora-estoque", !disponiveis.has(nome));
+      if (disponiveis.has(nome)) {
+        CARROS[nome].preco = disponiveis.get(nome).toLocaleString("pt-BR",
+          { style: "currency", currency: "BRL", maximumFractionDigits: 2 });
+      }
+    });
+    $("status-estoque").textContent = disponiveis.size ? "" : "Nenhum carro disponível no momento.";
+  } catch (erro) {
+    console.error("Erro ao consultar o estoque:", erro.message);
+    Object.values(CARROS).forEach((c) => (c.preco = "Sob consulta"));
+    $("status-estoque").textContent = "Não foi possível consultar o estoque. Confirme disponibilidade e preço com a loja.";
+  }
+}
+
+carregarEstoque().then(() => {
+  const pedido = new URLSearchParams(location.search).get("carro");
+  if (pedido) abrirCatalogo(pedido);
+});

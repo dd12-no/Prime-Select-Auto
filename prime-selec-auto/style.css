@@ -98,3 +98,4 @@ footer { background: var(--preto); color: var(--branco); text-align: center; pad
 .caixa form { text-align: left; }
 .caixa > a:last-child { color: var(--vermelho); }
 .caixa .selo { color: var(--branco); }
+.fora-estoque { display: none !important; }
