@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prime Selec Auto</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="carros.js" defer></script>
+  <script src="conta.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a href="#inicio" class="logo"><span class="selo">PS</span>Prime Selec <em>Auto</em></a>
+    <button type="button" id="botao-menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav id="menu">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#estoque">Estoque</a>
+      <a href="#contato">Contato</a>
+      <a href="login.html" id="link-conta">Entrar</a>
+      <button type="button" id="botao-tema">🌙 Modo Escuro</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="destaque">
+      <div>
+        <h1>Prime Selec <em>Auto</em></h1>
+        <p id="mensagem">Escolha o seu próximo carro entre hatches, sedãs, SUVs, picapes e minivan.</p>
+        <a href="#estoque" class="botao">Ver carros</a>
+        <button type="button" id="botao-texto" class="botao contorno">Conheça nosso trabalho</button>
+      </div>
+      <img src="imagens/rampage.webp" alt="Picape Ram Rampage na estrada">
+    </section>
+
+    <section id="sobre">
+      <h2>Sobre nós</h2>
+      <p>A <strong>Prime Selec Auto</strong> atua na venda de veículos, reunindo modelos de várias marcas em um só lugar.</p>
+      <p><strong>Nossa missão:</strong> ajudar cada cliente a escolher o carro certo, com atendimento claro e transparente.</p>
+      <button type="button" id="botao-saiba" class="botao" aria-expanded="false" aria-controls="texto-extra">Saiba mais</button>
+      <p id="texto-extra" hidden>Conte para a nossa equipe como você usa o carro no dia a dia. Assim fica mais fácil comparar os modelos e as formas de pagamento.</p>
+    </section>
+
+    <section id="servicos">
+      <h2>Serviços</h2>
+      <div class="cartoes">
+        <article class="cartao"><h3>Venda de veículos</h3><p>Modelos para a cidade, a família e o trabalho.</p></article>
+        <article class="cartao"><h3>Atendimento personalizado</h3><p>Ajuda para comparar e escolher o carro ideal.</p></article>
+        <article class="cartao"><h3>Contrato de venda</h3><p>Registro da compra com o veículo e a forma de pagamento.</p></article>
+      </div>
+    </section>
+
+    <section id="estoque">
+      <h2>Nossos carros</h2>
+      <p class="dica">Clique na foto para ver o catálogo. Não precisa de cadastro.</p>
+      <div class="filtros">
+        <button type="button" class="filtro ativo" data-filtro="todos">Todos</button>
+        <button type="button" class="filtro" data-filtro="hatch">Hatch</button>
+        <button type="button" class="filtro" data-filtro="sedan">Sedã</button>
+        <button type="button" class="filtro" data-filtro="suv">SUV</button>
+        <button type="button" class="filtro" data-filtro="picape">Picape</button>
+        <button type="button" class="filtro" data-filtro="minivan">Minivan</button>
+      </div>
+      <div class="grade">
+        <article class="carro" data-categoria="hatch">
+          <button type="button" class="foto" data-carro="Fiat Argo" aria-label="Ver catálogo do Fiat Argo"><img src="imagens/argo.webp" alt="Fiat Argo" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">Hatch</span>
+            <h3>Fiat Argo</h3>
+            <button type="button" class="botao interesse" data-carro="Fiat Argo">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="hatch">
+          <button type="button" class="foto" data-carro="Fiat Mobi" aria-label="Ver catálogo do Fiat Mobi"><img src="imagens/mobi.webp" alt="Fiat Mobi" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">Hatch</span>
+            <h3>Fiat Mobi</h3>
+            <button type="button" class="botao interesse" data-carro="Fiat Mobi">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="hatch">
+          <button type="button" class="foto" data-carro="Hyundai HB20" aria-label="Ver catálogo do Hyundai HB20"><img src="imagens/hb20.webp" alt="Hyundai HB20" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">Hatch</span>
+            <h3>Hyundai HB20</h3>
+            <button type="button" class="botao interesse" data-carro="Hyundai HB20">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="hatch">
+          <button type="button" class="foto" data-carro="Volkswagen Polo" aria-label="Ver catálogo do Volkswagen Polo"><img src="imagens/polo.webp" alt="Volkswagen Polo" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">Hatch</span>
+            <h3>Volkswagen Polo</h3>
+            <button type="button" class="botao interesse" data-carro="Volkswagen Polo">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="hatch">
+          <button type="button" class="foto" data-carro="BYD Dolphin Mini" aria-label="Ver catálogo do BYD Dolphin Mini"><img src="imagens/dolphin.webp" alt="BYD Dolphin Mini" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">Hatch</span>
+            <h3>BYD Dolphin Mini</h3>
+            <button type="button" class="botao interesse" data-carro="BYD Dolphin Mini">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="sedan">
+          <button type="button" class="foto" data-carro="Fiat Cronos" aria-label="Ver catálogo do Fiat Cronos"><img src="imagens/cronos.webp" alt="Fiat Cronos" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">Sedã</span>
+            <h3>Fiat Cronos</h3>
+            <button type="button" class="botao interesse" data-carro="Fiat Cronos">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="sedan">
+          <button type="button" class="foto" data-carro="Honda City" aria-label="Ver catálogo do Honda City"><img src="imagens/city.webp" alt="Honda City" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">Sedã</span>
+            <h3>Honda City</h3>
+            <button type="button" class="botao interesse" data-carro="Honda City">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="sedan">
+          <button type="button" class="foto" data-carro="Toyota Corolla" aria-label="Ver catálogo do Toyota Corolla"><img src="imagens/corolla.webp" alt="Toyota Corolla" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">Sedã</span>
+            <h3>Toyota Corolla</h3>
+            <button type="button" class="botao interesse" data-carro="Toyota Corolla">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="sedan">
+          <button type="button" class="foto" data-carro="Chevrolet Onix Plus" aria-label="Ver catálogo do Chevrolet Onix Plus"><img src="imagens/onix.webp" alt="Chevrolet Onix Plus" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">Sedã</span>
+            <h3>Chevrolet Onix Plus</h3>
+            <button type="button" class="botao interesse" data-carro="Chevrolet Onix Plus">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="sedan">
+          <button type="button" class="foto" data-carro="Volkswagen Virtus" aria-label="Ver catálogo do Volkswagen Virtus"><img src="imagens/virtus.webp" alt="Volkswagen Virtus" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">Sedã</span>
+            <h3>Volkswagen Virtus</h3>
+            <button type="button" class="botao interesse" data-carro="Volkswagen Virtus">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="suv">
+          <button type="button" class="foto" data-carro="Caoa Chery Tiggo 5X" aria-label="Ver catálogo do Caoa Chery Tiggo 5X"><img src="imagens/tiggo5x.webp" alt="Caoa Chery Tiggo 5X" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">SUV</span>
+            <h3>Caoa Chery Tiggo 5X</h3>
+            <button type="button" class="botao interesse" data-carro="Caoa Chery Tiggo 5X">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="suv">
+          <button type="button" class="foto" data-carro="Chevrolet Tracker" aria-label="Ver catálogo do Chevrolet Tracker"><img src="imagens/tracker.webp" alt="Chevrolet Tracker" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">SUV</span>
+            <h3>Chevrolet Tracker</h3>
+            <button type="button" class="botao interesse" data-carro="Chevrolet Tracker">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="suv">
+          <button type="button" class="foto" data-carro="Fiat Fastback" aria-label="Ver catálogo do Fiat Fastback"><img src="imagens/fastback.webp" alt="Fiat Fastback" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">SUV</span>
+            <h3>Fiat Fastback</h3>
+            <button type="button" class="botao interesse" data-carro="Fiat Fastback">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="suv">
+          <button type="button" class="foto" data-carro="Fiat Pulse" aria-label="Ver catálogo do Fiat Pulse"><img src="imagens/pulse.webp" alt="Fiat Pulse" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">SUV</span>
+            <h3>Fiat Pulse</h3>
+            <button type="button" class="botao interesse" data-carro="Fiat Pulse">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="suv">
+          <button type="button" class="foto" data-carro="Honda HR-V" aria-label="Ver catálogo do Honda HR-V"><img src="imagens/hr-v.webp" alt="Honda HR-V" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">SUV</span>
+            <h3>Honda HR-V</h3>
+            <button type="button" class="botao interesse" data-carro="Honda HR-V">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="suv">
+          <button type="button" class="foto" data-carro="Honda WR-V" aria-label="Ver catálogo do Honda WR-V"><img src="imagens/w-rv.webp" alt="Honda WR-V" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">SUV</span>
+            <h3>Honda WR-V</h3>
+            <button type="button" class="botao interesse" data-carro="Honda WR-V">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="suv">
+          <button type="button" class="foto" data-carro="Hyundai Creta" aria-label="Ver catálogo do Hyundai Creta"><img src="imagens/creta.webp" alt="Hyundai Creta" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">SUV</span>
+            <h3>Hyundai Creta</h3>
+            <button type="button" class="botao interesse" data-carro="Hyundai Creta">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="suv">
+          <button type="button" class="foto" data-carro="Jeep Commander" aria-label="Ver catálogo do Jeep Commander"><img src="imagens/commander.webp" alt="Jeep Commander" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">SUV</span>
+            <h3>Jeep Commander</h3>
+            <button type="button" class="botao interesse" data-carro="Jeep Commander">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="suv">
+          <button type="button" class="foto" data-carro="Jeep Compass" aria-label="Ver catálogo do Jeep Compass"><img src="imagens/compass.webp" alt="Jeep Compass" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">SUV</span>
+            <h3>Jeep Compass</h3>
+            <button type="button" class="botao interesse" data-carro="Jeep Compass">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="suv">
+          <button type="button" class="foto" data-carro="Jeep Renegade" aria-label="Ver catálogo do Jeep Renegade"><img src="imagens/renegade.webp" alt="Jeep Renegade" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">SUV</span>
+            <h3>Jeep Renegade</h3>
+            <button type="button" class="botao interesse" data-carro="Jeep Renegade">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="suv">
+          <button type="button" class="foto" data-carro="Nissan Kicks" aria-label="Ver catálogo do Nissan Kicks"><img src="imagens/kicks.webp" alt="Nissan Kicks" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">SUV</span>
+            <h3>Nissan Kicks</h3>
+            <button type="button" class="botao interesse" data-carro="Nissan Kicks">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="suv">
+          <button type="button" class="foto" data-carro="Volkswagen Nivus" aria-label="Ver catálogo do Volkswagen Nivus"><img src="imagens/nivus.webp" alt="Volkswagen Nivus" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">SUV</span>
+            <h3>Volkswagen Nivus</h3>
+            <button type="button" class="botao interesse" data-carro="Volkswagen Nivus">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="suv">
+          <button type="button" class="foto" data-carro="Volkswagen T-Cross" aria-label="Ver catálogo do Volkswagen T-Cross"><img src="imagens/t-cross.webp" alt="Volkswagen T-Cross" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">SUV</span>
+            <h3>Volkswagen T-Cross</h3>
+            <button type="button" class="botao interesse" data-carro="Volkswagen T-Cross">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="picape">
+          <button type="button" class="foto" data-carro="Chevrolet S10" aria-label="Ver catálogo do Chevrolet S10"><img src="imagens/s10.webp" alt="Chevrolet S10" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">Picape</span>
+            <h3>Chevrolet S10</h3>
+            <button type="button" class="botao interesse" data-carro="Chevrolet S10">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="picape">
+          <button type="button" class="foto" data-carro="Fiat Strada" aria-label="Ver catálogo do Fiat Strada"><img src="imagens/strada.webp" alt="Fiat Strada" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">Picape</span>
+            <h3>Fiat Strada</h3>
+            <button type="button" class="botao interesse" data-carro="Fiat Strada">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="picape">
+          <button type="button" class="foto" data-carro="Fiat Toro" aria-label="Ver catálogo do Fiat Toro"><img src="imagens/toro.webp" alt="Fiat Toro" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">Picape</span>
+            <h3>Fiat Toro</h3>
+            <button type="button" class="botao interesse" data-carro="Fiat Toro">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="picape">
+          <button type="button" class="foto" data-carro="Ford Ranger" aria-label="Ver catálogo do Ford Ranger"><img src="imagens/ranger.webp" alt="Ford Ranger" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">Picape</span>
+            <h3>Ford Ranger</h3>
+            <button type="button" class="botao interesse" data-carro="Ford Ranger">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="picape">
+          <button type="button" class="foto" data-carro="Ram Rampage" aria-label="Ver catálogo do Ram Rampage"><img src="imagens/rampage.webp" alt="Ram Rampage" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">Picape</span>
+            <h3>Ram Rampage</h3>
+            <button type="button" class="botao interesse" data-carro="Ram Rampage">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="picape">
+          <button type="button" class="foto" data-carro="Toyota Hilux" aria-label="Ver catálogo do Toyota Hilux"><img src="imagens/hilux.webp" alt="Toyota Hilux" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">Picape</span>
+            <h3>Toyota Hilux</h3>
+            <button type="button" class="botao interesse" data-carro="Toyota Hilux">Tenho interesse</button>
+          </div>
+        </article>
+        <article class="carro" data-categoria="minivan">
+          <button type="button" class="foto" data-carro="Chevrolet Spin" aria-label="Ver catálogo do Chevrolet Spin"><img src="imagens/spin.webp" alt="Chevrolet Spin" loading="lazy"></button>
+          <div class="carro-info">
+            <span class="etiqueta">Minivan</span>
+            <h3>Chevrolet Spin</h3>
+            <button type="button" class="botao interesse" data-carro="Chevrolet Spin">Tenho interesse</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contato">
+      <h2>Contato</h2>
+      <address class="contatos">
+        <p>📍 Rua Belterra, 291 – Santo Amaro</p>
+        <p>📞 <a href="https://wa.me/5511982988102" target="_blank" rel="noopener">(11) 98298-8102</a></p>
+        <p>✉️ <a href="mailto:primeteam@gmai.com">primeteam@gmai.com</a></p>
+      </address>
+      <form id="formulario" novalidate>
+        <label for="nome">Nome</label><input id="nome" autocomplete="name" required>
+        <label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required>
+        <label for="telefone">Telefone (com DDD)</label><input id="telefone" type="tel" autocomplete="tel" required>
+        <label for="texto">Mensagem</label><textarea id="texto" rows="4" required></textarea>
+        <button type="submit" class="botao">Enviar</button>
+        <p id="aviso" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Prime Selec Auto</strong> · <span id="ano">2026</span></p>
+    <p>Rua Belterra, 291 – Santo Amaro</p>
+    <p>(11) 98298-8102 · primeteam@gmai.com</p>
+  </footer>
+
+  <dialog id="catalogo" aria-labelledby="cat-nome">
+    <button type="button" id="fechar" aria-label="Fechar">✕</button>
+    <img id="cat-foto" src="" alt="">
+    <div class="cat-info">
+      <h3 id="cat-nome"></h3>
+      <p><strong>Marca:</strong> <span id="cat-marca"></span></p>
+      <p><strong>Categoria:</strong> <span id="cat-categoria"></span></p>
+      <p class="preco"><strong>Preço:</strong> <span id="cat-preco"></span></p>
+      <h4>Acessórios</h4>
+      <ul id="cat-acessorios"></ul>
+      <p class="nota">Confirme preço e itens com a loja: podem variar conforme a versão e o ano.</p>
+      <button type="button" id="comprar" class="botao">Quero comprar</button>
+    </div>
+  </dialog>
+</body>
+</html>
