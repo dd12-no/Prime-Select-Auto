@@ -38,6 +38,7 @@ prime-selec-auto/
 ├── conta.js            Comunicação com o Supabase
 ├── login.js            Funções da tela de login
 ├── banco_de_dados.sql  Banco de dados
+├── clientes.sql        Tabela com os dados das contas
 ├── README.md           Este arquivo
 └── imagens/            Fotos dos carros
 ```
@@ -52,13 +53,14 @@ Os preços exibidos vêm do Supabase (coluna `preco`). Os acessórios ficam em `
 |---|---|---|
 | `carros_estoque` | ID, marca, modelo, preço e situação (vendido) | Somente leitura dos não vendidos |
 | `contratos_venda` | ID, CPF do cliente, ID e modelo do carro e forma de pagamento | Nenhum |
+| `clientes` | ID da conta, nome, e-mail, telefone e data do cadastro | Cliente logado só pode ler o próprio registro |
 
-Os cadastros de clientes (nome, e-mail, telefone e senha protegida) ficam no **Supabase Auth** (Authentication > Users).
+As contas ficam no **Supabase Auth** (Authentication > Users). A tabela `clientes` recebe uma cópia de nome, e-mail e telefone; a senha não é copiada. Altere os dados na conta, e não só na tabela, para não ficarem diferentes. Apagar a conta apaga o registro em `clientes`.
 
 ### Configuração
 
 1. Crie um projeto novo em supabase.com.
-2. Em **SQL Editor**, cole todo o `banco_de_dados.sql` e clique em **Run** (uma única vez).
+2. Em **SQL Editor**, cole todo o `banco_de_dados.sql` e clique em **Run** (uma única vez). Depois, faça o mesmo com `clientes.sql`.
 3. Copie a **Project URL** e a **Publishable key** (botão **Connect** ou **Settings > API Keys**).
 4. Cole as duas no arquivo `config.js`.
 5. Publique a pasta do site em uma hospedagem com HTTPS.
