@@ -50,7 +50,17 @@ Abra `carros.js` em um editor de texto. Exemplo (valores fictícios):
 
 Salve o arquivo e atualize a página. Mantenha o nome do carro, as aspas e as vírgulas.
 
-Os preços estão como "Sob consulta". A lista de acessórios é um **exemplo igual para todos** e deve ser conferida em cada veículo.
+Faixas de preço:
+
+| Categoria | Preços |
+|---|---|
+| Hatch | R$ 50 mil a R$ 78 mil |
+| Sedã | R$ 82 mil a R$ 100 mil |
+| Minivan | R$ 96 mil |
+| Picape | R$ 95 mil a R$ 117 mil |
+| SUV | R$ 120 mil a R$ 150 mil |
+
+A lista de acessórios é um **exemplo igual para todos** e deve ser conferida em cada veículo.
 
 ## Banco de dados
 
